@@ -65,6 +65,7 @@ const images = [
 ];
 
 let galleryContainer = document.querySelector(".gallery");
+const galleryFragment = document.createDocumentFragment();
 
 for (let element of images) {
       let galleryItem = document.createElement("li");
@@ -72,19 +73,20 @@ for (let element of images) {
 
       galleryItem.innerHTML = `<a class="gallery-link" href="${element.original}"><img class="gallery-image" src="${element.preview}" data-source="${element.original}" alt="${element.description}"></a>`;
       
-      galleryContainer.append(galleryItem);
+      galleryFragment.append(galleryItem);
 }
+
+galleryContainer.appendChild(galleryFragment);
 
 galleryContainer.addEventListener("click", event => {
     event.preventDefault();
 
     const targetElement = event.target.dataset.source;
     
-    const instance = basicLightbox.create(`
-        <img class="modal-gallery-image" src="${targetElement}" alt="${event.target.alt}">
-    `);
-        
-    instance.show();
-
-    console.log(targetElement);
+    if(event.target.tagName == "IMG") {
+        const instance = basicLightbox.create(`
+            <img class="modal-gallery-image" src="${targetElement}" alt="${event.target.alt}">
+        `);
+        instance.show();
+    }
 });
