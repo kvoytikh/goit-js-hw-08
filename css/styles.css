@@ -1,0 +1,25 @@
+@import 'src/styles/main';
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+.gallery {
+    margin: auto auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.gallery-item img {
+    width: 360px;
+    height: 200px;
+    background-size: cover;
+}
+
+.modal-gallery-image {
+    width: 1112px;
+    height: 640px;
+}
